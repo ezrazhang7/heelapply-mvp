@@ -1,0 +1,430 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>HeelApply — UNC Club Applications</title>
+<style>
+:root{
+  --carolina:#4B9CD3;
+  --navy:#13294B;
+  --navy2:#1d3c67;
+  --sky:#eaf6ff;
+  --sky2:#d8efff;
+  --ink:#17202a;
+  --muted:#667085;
+  --line:#d9e1e8;
+  --line2:#edf1f4;
+  --white:#fff;
+  --bg:#f7f9fb;
+  --green:#16834b;
+  --greenbg:#eaf7ef;
+  --amber:#a86500;
+  --amberbg:#fff6df;
+  --red:#b42318;
+  --redbg:#fef0ef;
+  --purple:#6d4aff;
+  --shadow:0 8px 28px rgba(19,41,75,.08);
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,ui-sans-serif,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;color:var(--ink);background:var(--bg);font-size:14px}
+button,input,textarea,select{font:inherit}
+button{cursor:pointer}
+a{color:inherit;text-decoration:none}
+.hidden{display:none!important}
+#app{min-height:100vh}
+
+/* Landing */
+.landing{min-height:100vh;background:linear-gradient(135deg,var(--navy) 0 42%, var(--carolina) 42% 100%);display:grid;place-items:center;padding:28px}
+.landing-card{width:min(1050px,100%);background:white;border-radius:22px;overflow:hidden;box-shadow:0 30px 80px rgba(0,0,0,.22);display:grid;grid-template-columns:1.05fr .95fr}
+.landing-left{padding:54px}
+.brand{display:flex;align-items:center;gap:12px;font-weight:800;color:var(--navy);font-size:24px;letter-spacing:-.4px}
+.brand-mark{width:42px;height:42px;border-radius:12px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900;box-shadow:inset 0 0 0 5px var(--carolina)}
+.eyebrow{margin-top:52px;text-transform:uppercase;letter-spacing:.16em;font-weight:800;font-size:11px;color:#3b7ca7}
+.landing h1{font-size:46px;line-height:1.02;margin:12px 0 16px;color:var(--navy);letter-spacing:-1.6px}
+.landing p{font-size:17px;line-height:1.65;color:#53606e;max-width:560px}
+.role-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
+.role-card{border:1px solid var(--line);border-radius:14px;padding:20px;text-align:left;background:white;transition:.15s;min-height:140px}
+.role-card:hover{transform:translateY(-2px);border-color:var(--carolina);box-shadow:var(--shadow)}
+.role-icon{width:40px;height:40px;border-radius:10px;display:grid;place-items:center;background:var(--sky);color:var(--navy);font-size:20px;margin-bottom:15px}
+.role-card strong{display:block;color:var(--navy);font-size:17px;margin-bottom:6px}
+.role-card span{color:var(--muted);line-height:1.45}
+.landing-right{background:linear-gradient(180deg,#f0f9ff,#d9efff);padding:48px;display:flex;align-items:center}
+.mock-panel{width:100%;background:white;border-radius:18px;padding:18px;box-shadow:var(--shadow);border:1px solid rgba(75,156,211,.25)}
+.mock-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:18px}
+.mock-chip{background:var(--greenbg);color:var(--green);border-radius:99px;padding:6px 9px;font-size:11px;font-weight:800}
+.mock-card{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:10px}
+.mock-row{height:9px;background:#eef2f5;border-radius:9px;margin-top:8px}.mock-row.short{width:57%}.mock-row.mid{width:75%}
+
+/* shell */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);min-height:100vh}
+.sidebar{background:white;border-right:1px solid var(--line);padding:18px 15px;display:flex;flex-direction:column;position:sticky;top:0;height:100vh}
+.side-brand{padding:8px 10px 19px;border-bottom:1px solid var(--line2);margin-bottom:14px}
+.side-brand .brand{font-size:20px}.side-brand .brand-mark{width:34px;height:34px;border-radius:10px}
+.portal-label{font-size:10px;text-transform:uppercase;letter-spacing:.14em;color:#98a2b3;font-weight:800;padding:10px 11px 6px}
+.nav-item{display:flex;align-items:center;gap:11px;padding:10px 11px;border-radius:9px;color:#344054;margin:2px 0;font-weight:650}
+.nav-item:hover{background:#f4f7f9}.nav-item.active{background:#e7e7e7;color:#111}
+.nav-icon{width:20px;text-align:center;color:var(--navy)}
+.sidebar-spacer{flex:1}
+.side-user{border-top:1px solid var(--line2);padding-top:14px}
+.user-mini{display:flex;align-items:center;gap:10px;padding:8px 9px}
+.avatar{width:34px;height:34px;border-radius:50%;background:var(--carolina);color:var(--navy);font-weight:900;display:grid;place-items:center;border:2px solid #dff2ff}
+.user-mini strong{display:block;font-size:13px}.user-mini span{color:var(--muted);font-size:11px}
+.link-btn{border:0;background:none;color:#3b7ca7;padding:8px 9px;font-weight:700;text-align:left;width:100%}
+
+.main{min-width:0}
+.topbar{height:66px;background:white;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;padding:0 30px;position:sticky;top:0;z-index:5}
+.topbar-title{font-size:15px;font-weight:800;color:var(--navy)}
+.topbar-actions{display:flex;gap:9px;align-items:center}
+.content{padding:28px 32px 60px;max-width:1240px;margin:auto}
+.content.wide{max-width:1380px}
+.hero{background:linear-gradient(100deg,#d9f1ff,#eef9ff);border:1px solid #c8e7fa;border-radius:14px;padding:26px 28px;margin-bottom:24px;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;width:180px;height:180px;border:22px solid rgba(75,156,211,.17);border-radius:50%;right:-46px;top:-70px}
+.hero h1{margin:0 0 7px;font-size:31px;color:var(--navy);letter-spacing:-.7px}.hero p{margin:0;color:#536579;line-height:1.5}
+.header-row{display:flex;justify-content:space-between;align-items:flex-start;gap:18px;margin-bottom:20px}
+.header-row h1{margin:0;color:var(--navy);font-size:28px;letter-spacing:-.5px}.header-row p{color:var(--muted);margin:6px 0 0}
+
+.grid-2{display:grid;grid-template-columns:1.4fr .8fr;gap:20px}.grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.card{background:white;border:1px solid var(--line);border-radius:12px;box-shadow:0 1px 2px rgba(16,24,40,.02)}
+.card.pad{padding:20px}.section-card{margin-bottom:18px}.card-title{font-weight:800;color:var(--navy);font-size:17px;margin:0 0 3px}.card-sub{color:var(--muted);font-size:12px;margin-bottom:15px}
+
+.progress{height:12px;background:#edf1f3;border-radius:99px;overflow:hidden}.progress > span{height:100%;background:var(--green);display:block;border-radius:99px}.progress.blue>span{background:var(--carolina)}
+.progress-meta{display:flex;justify-content:space-between;color:var(--muted);font-size:11px;margin:7px 0}
+.step-row{display:grid;grid-template-columns:repeat(5,1fr);gap:7px;margin-top:17px}
+.step{font-size:11px;color:#536579;text-align:center}.step-dot{width:22px;height:22px;border-radius:50%;border:1.5px dashed var(--carolina);margin:0 auto 6px;display:grid;place-items:center;color:white;font-size:11px}.step.done .step-dot{border:0;background:var(--green)}.step.current{font-weight:800;color:var(--navy)}
+
+.stat{padding:17px;background:white;border:1px solid var(--line);border-radius:12px}.stat span{display:block;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.08em;font-weight:800}.stat strong{display:block;color:var(--navy);font-size:28px;margin-top:6px;letter-spacing:-.6px}.stat small{color:#667085}
+
+.btn{border:1px solid var(--line);background:white;color:var(--navy);font-weight:800;border-radius:8px;padding:9px 14px}.btn:hover{border-color:#aab7c2}.btn.primary{background:var(--navy);color:white;border-color:var(--navy)}.btn.blue{background:var(--carolina);border-color:var(--carolina);color:var(--navy)}.btn.danger{color:var(--red);border-color:#f1b6b0;background:white}.btn.ghost{border:0;background:transparent}.btn.small{padding:7px 10px;font-size:12px}.btn:disabled{opacity:.5;cursor:not-allowed}
+.pill{display:inline-flex;align-items:center;gap:5px;border-radius:99px;padding:5px 8px;font-size:11px;font-weight:800}.pill.green{background:var(--greenbg);color:var(--green)}.pill.amber{background:var(--amberbg);color:var(--amber)}.pill.gray{background:#eef2f5;color:#667085}.pill.blue{background:var(--sky);color:#286c9e}.pill.red{background:var(--redbg);color:var(--red)}
+
+.table-wrap{overflow:auto}.table{width:100%;border-collapse:collapse}.table th{text-align:left;color:#667085;font-size:10px;text-transform:uppercase;letter-spacing:.08em;padding:10px 12px;border-bottom:1px solid var(--line);background:#fbfcfd}.table td{padding:13px 12px;border-bottom:1px solid var(--line2);vertical-align:middle}.table tr:hover td{background:#fbfdff}.table .name{font-weight:800;color:var(--navy)}
+
+.deadline-list{display:flex;flex-direction:column}.deadline-item{display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:12px;padding:13px 0;border-bottom:1px solid var(--line2)}.deadline-item:last-child{border-bottom:0}.datebox{border:1px solid var(--line);border-radius:8px;text-align:center;padding:6px 4px}.datebox b{display:block;color:var(--navy);font-size:18px}.datebox span{font-size:9px;color:var(--muted);font-weight:900;text-transform:uppercase}.deadline-name{font-weight:800;color:var(--navy)}.deadline-sub{font-size:11px;color:var(--muted);margin-top:3px}
+
+/* Profile/app forms */
+.form-layout{display:grid;grid-template-columns:260px minmax(0,1fr);gap:18px}.section-nav{background:white;border:1px solid var(--line);border-radius:11px;align-self:start;position:sticky;top:85px;overflow:hidden}.section-nav .section-label{padding:12px 14px;font-weight:850;color:var(--navy);border-bottom:1px solid var(--line2)}.section-link{padding:11px 14px;border-bottom:1px solid var(--line2);display:flex;justify-content:space-between;align-items:center;color:#475467}.section-link.active{background:#e7e7e7;color:#111;font-weight:800}.check{width:18px;height:18px;border-radius:50%;display:grid;place-items:center;border:1px dashed var(--carolina);font-size:10px}.check.done{background:var(--green);color:white;border:0}
+.form-card{background:white;border:1px solid var(--line);border-radius:11px;padding:24px;min-height:540px}.breadcrumb{font-size:11px;color:#7a8695;margin-bottom:6px}.form-card h2{font-size:27px;color:var(--navy);margin:0 0 4px}.status-line{font-size:11px;color:var(--muted);margin-bottom:24px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.field{margin-bottom:16px}.field.full{grid-column:1/-1}.field label{display:block;font-weight:750;font-size:12px;margin-bottom:7px;color:#344054}.req{color:#d92d20}.field input,.field textarea,.field select{width:100%;border:1px solid #aeb8c2;border-radius:6px;padding:10px 11px;background:white;color:#17202a;outline:none}.field textarea{min-height:120px;resize:vertical;line-height:1.5}.field input:focus,.field textarea:focus,.field select:focus{border-color:var(--carolina);box-shadow:0 0 0 3px rgba(75,156,211,.15)}.hint{font-size:11px;color:#667085;margin-top:5px}.count{float:right;color:#98a2b3}.form-actions{display:flex;justify-content:space-between;margin-top:26px;padding-top:18px;border-top:1px solid var(--line2)}
+
+/* Explore */
+.filters{display:grid;grid-template-columns:1fr 180px 170px;gap:10px;margin-bottom:18px}.search{position:relative}.search input{width:100%;padding:11px 12px 11px 36px;border:1px solid var(--line);border-radius:9px;background:white}.search span{position:absolute;left:12px;top:11px;color:#98a2b3}.filters select{border:1px solid var(--line);border-radius:9px;background:white;padding:0 10px}
+.club-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}.club-card{background:white;border:1px solid var(--line);border-radius:12px;padding:18px;display:flex;flex-direction:column;min-height:220px}.club-head{display:flex;gap:12px}.club-logo{width:44px;height:44px;border-radius:10px;background:var(--navy);color:white;display:grid;place-items:center;font-weight:900;flex:none}.club-card h3{margin:1px 0 4px;color:var(--navy);font-size:16px}.club-meta{font-size:11px;color:var(--muted)}.club-desc{color:#5d6876;font-size:12px;line-height:1.55;margin:13px 0 16px}.club-actions{margin-top:auto;display:flex;gap:8px;justify-content:space-between;align-items:center}.tag-row{display:flex;flex-wrap:wrap;gap:5px}
+
+/* builder */
+.builder-layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:18px}.question-card{background:white;border:1px solid var(--line);border-radius:10px;padding:16px;margin-bottom:10px}.q-top{display:flex;justify-content:space-between;gap:12px}.q-type{font-size:10px;text-transform:uppercase;letter-spacing:.08em;color:#667085;font-weight:900}.q-prompt{font-weight:800;color:var(--navy);margin:7px 0}.q-controls{display:flex;gap:5px}.builder-side{align-self:start;position:sticky;top:85px}.common-field{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--line2)}.common-field:last-child{border-bottom:0}.toggle{width:39px;height:22px;border-radius:99px;background:#ccd4db;padding:3px;transition:.15s;flex:none}.toggle:after{content:"";width:16px;height:16px;background:white;border-radius:50%;display:block;transition:.15s;box-shadow:0 1px 2px rgba(0,0,0,.2)}.toggle.on{background:var(--green)}.toggle.on:after{transform:translateX(17px)}
+
+/* modal */
+.modal-backdrop{position:fixed;inset:0;background:rgba(9,20,34,.48);z-index:50;display:grid;place-items:center;padding:20px}.modal{width:min(640px,100%);max-height:90vh;overflow:auto;background:white;border-radius:14px;box-shadow:0 28px 70px rgba(0,0,0,.26)}.modal-head{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center}.modal-head h3{margin:0;color:var(--navy)}.modal-body{padding:20px}.modal-foot{padding:15px 20px;border-top:1px solid var(--line);display:flex;justify-content:flex-end;gap:8px}
+
+/* toast */
+.toast{position:fixed;right:24px;bottom:24px;background:var(--navy);color:white;padding:12px 16px;border-radius:10px;box-shadow:var(--shadow);z-index:99;animation:in .2s ease}.toast b{color:#bfe6ff}@keyframes in{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+
+.review-grid{display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:18px}.answer{padding:14px 0;border-bottom:1px solid var(--line2)}.answer:last-child{border-bottom:0}.answer .prompt{font-size:11px;color:#667085;font-weight:800;margin-bottom:6px}.answer p{margin:0;line-height:1.6}.rating{display:flex;gap:6px}.score{width:37px;height:37px;border:1px solid var(--line);background:white;border-radius:8px;font-weight:900;color:var(--navy)}.score.active{background:var(--navy);color:white;border-color:var(--navy)}
+
+.empty{padding:50px 20px;text-align:center;color:#667085}.empty strong{display:block;color:var(--navy);font-size:18px;margin-bottom:7px}
+.footer-note{font-size:11px;color:#98a2b3;text-align:center;margin-top:24px}
+
+@media(max-width:1000px){.landing-card{grid-template-columns:1fr}.landing-right{display:none}.grid-2,.builder-layout,.review-grid{grid-template-columns:1fr}.club-grid{grid-template-columns:1fr 1fr}.form-layout{grid-template-columns:210px 1fr}.grid-4{grid-template-columns:1fr 1fr}}
+@media(max-width:760px){.shell{grid-template-columns:1fr}.sidebar{position:static;height:auto;border-right:0;border-bottom:1px solid var(--line)}.sidebar .portal-label,.sidebar-spacer,.side-user{display:none}.sidebar nav{display:flex;overflow:auto}.nav-item{white-space:nowrap}.topbar{position:static;padding:0 17px}.content{padding:20px 16px}.form-layout{grid-template-columns:1fr}.section-nav{position:static}.club-grid,.grid-3,.grid-4{grid-template-columns:1fr}.filters{grid-template-columns:1fr}.role-grid{grid-template-columns:1fr}.landing-left{padding:34px}.landing h1{font-size:37px}.form-grid{grid-template-columns:1fr}.field.full{grid-column:auto}}
+
+/* ==============================================================
+   V2 — Common App 2025–26 visual-system study
+   Compact institutional workspace, Carolina palette.
+   ============================================================== */
+:root{
+  --ca-blue:#1189c7;
+  --ca-blue-dark:#0878b6;
+  --ca-bg-top:#43c4e3;
+  --ca-bg-bottom:#087fc1;
+  --ca-cyan:#c9f1f7;
+  --ca-selection:#d4d4d4;
+  --ca-border:#c6c6c6;
+  --ca-rule:#dedede;
+  --ca-text:#222;
+  --ca-muted:#686868;
+  --ca-green:#12834a;
+  --carolina:#4B9CD3;
+  --navy:#13294B;
+}
+html,body,#app{min-height:100%;}
+body{font-family:Arial,Helvetica,sans-serif;background:#0c87c6;color:var(--ca-text);font-size:13px;line-height:1.35;}
+button,input,textarea,select{font-family:Arial,Helvetica,sans-serif;}
+
+/* Application stage */
+.shell{min-height:100vh;display:block;background:linear-gradient(180deg,var(--ca-bg-top) 0%,#29b5dc 28%,var(--ca-bg-bottom) 100%);padding:24px 22px 46px;position:relative;}
+.app-stage{width:min(1080px,calc(100vw - 44px));min-height:calc(100vh - 70px);margin:0 auto;display:grid;grid-template-columns:286px minmax(520px,548px) 216px;gap:7px;align-items:start;}
+.app-stage.detail-stage{grid-template-columns:286px minmax(520px,548px) 216px;}
+.sidebar,.workspace,.help-panel{background:#fff;border:1px solid rgba(0,0,0,.24);border-radius:8px;box-shadow:0 2px 4px rgba(0,0,0,.22);overflow:hidden;}
+.sidebar{position:sticky;top:24px;height:calc(100vh - 70px);padding:0;display:flex;flex-direction:column;border-right:1px solid rgba(0,0,0,.24);}
+.workspace{min-height:calc(100vh - 70px);}
+.help-panel{position:sticky;top:24px;}
+.app-footer{width:min(1080px,calc(100vw - 44px));margin:7px auto 0;color:rgba(255,255,255,.86);display:flex;justify-content:space-between;font-size:9px;}
+.footer-links{display:flex;gap:24px;}.footer-links span{text-decoration:underline;}
+
+/* logo / nav */
+.side-brand{height:66px;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--ca-rule);padding:0;margin:0;}
+.brand{gap:8px;font-size:19px;font-weight:700;letter-spacing:-.2px;color:#111;line-height:1;}
+.brand-mark{width:31px;height:31px;border-radius:0;background:transparent;color:var(--carolina);box-shadow:none;border:0;position:relative;display:grid;place-items:center;font-size:0;}
+.brand-mark:before,.brand-mark:after{content:"";position:absolute;border:3px solid var(--carolina);width:19px;height:9px;transform:skewY(-25deg);}
+.brand-mark:before{top:3px;left:3px}.brand-mark:after{bottom:3px;right:3px;}
+.nav-wrap{padding:9px 8px 0;}
+.portal-label{font-size:9px;letter-spacing:.07em;color:#787878;font-weight:400;padding:9px 5px 4px;}
+.nav-item{border-radius:5px;padding:10px 10px;margin:2px 0;gap:10px;color:#222;font-weight:400;min-height:38px;}
+.nav-item:hover{background:#eee}.nav-item.active{background:var(--ca-selection);color:#111;font-weight:400;}
+.nav-icon{width:19px;height:19px;display:inline-grid;place-items:center;color:#222;flex:0 0 19px;}
+.nav-icon svg{width:16px;height:16px;stroke:currentColor;stroke-width:1.8;fill:none;}
+.sidebar-spacer{flex:1;}
+.side-user{padding:0 8px 10px;border-top:0;}
+.link-btn{font-weight:400;color:#222;padding:8px 9px;font-size:12px;}
+.user-mini{padding:8px 5px 0;gap:10px;}
+.avatar{width:32px;height:32px;background:#0d99d4;color:#fff;border:2px solid white;box-shadow:0 0 0 1px #1479a5;font-size:13px;}
+.user-mini strong{font-size:12px;font-weight:400}.user-mini span{font-size:10px;color:#555;display:block;margin-top:1px;}
+
+/* detail navigation: Common App narrow icon rail + section menu */
+.sidebar.detail{display:grid;grid-template-columns:43px 1fr;}
+.icon-rail{border-right:1px solid var(--ca-rule);display:flex;flex-direction:column;align-items:center;padding-top:68px;position:relative;}
+.icon-rail .rail-home{position:absolute;top:67px;transform:translateY(-50%);width:100%;height:44px;display:grid;place-items:center;border-bottom:1px solid var(--ca-rule);}
+.rail-button{width:34px;height:38px;margin:1px 4px;border:0;background:transparent;border-radius:4px;display:grid;place-items:center;color:#222;}
+.rail-button.active{background:#d7d7d7;}.rail-button svg{width:16px;height:16px;stroke:currentColor;fill:none;stroke-width:1.8;}
+.rail-bottom{margin-top:auto;padding-bottom:9px;display:grid;gap:4px;}
+.detail-menu{display:flex;flex-direction:column;min-width:0;}
+.detail-logo{height:66px;border-bottom:1px solid var(--ca-rule);display:flex;align-items:center;justify-content:center;margin-left:-43px;grid-column:1/3;position:absolute;top:0;left:43px;right:0;background:#fff;z-index:2;}
+.detail-menu-inner{padding-top:66px;overflow:auto;}
+.detail-title{padding:14px 12px 12px;font-size:16px;font-weight:700;border-bottom:1px solid var(--ca-rule);}
+.detail-group{border-bottom:1px solid var(--ca-rule);}
+.detail-group-head{height:39px;display:flex;align-items:center;gap:7px;padding:0 10px;font-size:12px;}
+.detail-sub{display:flex;align-items:center;gap:7px;min-height:36px;padding:7px 10px 7px 25px;color:#333;cursor:pointer;text-decoration:none;}
+.detail-sub.active{background:var(--ca-selection);text-decoration:underline;color:#111;}
+.status-dot{width:13px;height:13px;border:1.5px dotted var(--ca-blue);border-radius:50%;display:inline-grid;place-items:center;flex:0 0 13px;font-size:9px;color:#fff;}
+.status-dot.done{background:var(--ca-green);border:0}.status-dot.done:after{content:'✓';font-size:9px;line-height:1;}
+
+/* work surface */
+.main{min-width:0;}.topbar{display:none}.content,.content.wide{padding:21px 23px 34px;max-width:none;margin:0;}
+.hero{margin:-21px -23px 22px;padding:21px 24px 20px 192px;min-height:120px;border:0;border-radius:0;background:var(--ca-cyan);overflow:hidden;position:relative;}
+.hero:after{display:none}.hero:before{content:"";position:absolute;left:24px;top:18px;width:142px;height:78px;background:
+  radial-gradient(circle at 18% 48%,transparent 0 7px,#5daed0 8px 9px,transparent 10px),
+  radial-gradient(circle at 48% 35%,transparent 0 13px,#5daed0 14px 15px,transparent 16px),
+  linear-gradient(150deg,transparent 44%,#5daed0 45% 46%,transparent 47%);
+  opacity:.75;}
+.hero h1{font-size:27px;line-height:1.18;color:#045a88;margin:1px 0 5px;letter-spacing:0;font-weight:700;}.hero p{font-size:12px;color:#234d62;}
+.header-row{margin-bottom:15px;align-items:center}.header-row h1{font-size:26px;color:#222;letter-spacing:0;font-weight:700}.header-row p{font-size:12px;color:#555;margin-top:4px;}
+h1,h2,h3{font-family:Arial,Helvetica,sans-serif;}
+.card,.form-card,.section-nav,.stat,.club-card,.question-card{box-shadow:none;border-radius:4px;border-color:#bbb;}
+.card.pad{padding:17px}.card-title{font-size:17px;color:#333;font-weight:700}.card-sub{font-size:11px;color:#666;margin-bottom:11px;}
+.grid-2{grid-template-columns:1fr;gap:18px}.grid-3{gap:12px}.grid-4{gap:8px;grid-template-columns:repeat(4,1fr)}
+.stat{padding:12px}.stat span{font-size:9px;letter-spacing:.03em;color:#666}.stat strong{font-size:23px;color:#222;margin-top:3px}.stat small{font-size:10px;color:#666}
+
+/* Common App progress language */
+.progress{height:17px;border-radius:0;background:repeating-linear-gradient(135deg,#efefef 0,#efefef 4px,#e7e7e7 4px,#e7e7e7 7px);border:0;}
+.progress>span{border-radius:0;background:var(--ca-green)}.progress.blue>span{background:var(--ca-green)}
+.progress-meta{font-size:10px;margin:5px 0}.step-row{gap:0;margin-top:8px}.step{font-size:10px;color:#147cae;text-decoration:underline}.step-dot{width:14px;height:14px;border-width:1px;margin-bottom:4px}.step.done .step-dot{background:var(--ca-green);}
+
+/* Buttons */
+.btn{border:1px solid #555;background:#fff;color:#333;font-weight:400;border-radius:18px;padding:6px 18px;min-height:30px;box-shadow:none;}
+.btn:hover{border-color:#111;background:#fafafa}.btn.primary,.btn.blue{background:#0c84c6;border-color:#0c84c6;color:#fff}.btn.small{padding:5px 14px;font-size:11px;min-height:27px}.btn.ghost{border:0;background:transparent;border-radius:0}.btn.danger{color:#a32626;border-color:#a32626;background:#fff}
+.pill{border-radius:3px;padding:2px 5px;font-size:9px;font-weight:400}.pill.green{background:#e8fff1;color:#17703f;border:1px solid #8ecda8}.pill.blue{background:#e8f7ff;color:#136a99;border:1px solid #b8dceb}.pill.amber{background:#fff7de;color:#815c00;border:1px solid #e4cf83}.pill.gray{background:#eee;color:#555;border:1px solid #ccc}.pill.red{border:1px solid #ddb1ad;}
+
+/* Dashboard sections: headers + plain rows rather than SaaS cards */
+.dashboard-section{margin:0 0 24px}.dashboard-section h2{font-size:21px;margin:0 0 14px;font-weight:700}.dashboard-rule{border-top:1px solid #eee;margin-top:13px}
+.ca-progress-links{display:grid;grid-template-columns:repeat(5,1fr);text-align:center;margin-top:8px;color:#0b83bf;font-size:10px;}.ca-progress-links div{text-decoration:underline}.ca-circle{width:13px;height:13px;border:1.4px dotted #0b96d4;border-radius:50%;margin:0 auto 4px}.ca-circle.done{border:0;background:var(--ca-green);position:relative}.ca-circle.done:after{content:'✓';font-size:9px;color:#fff;position:absolute;inset:0;display:grid;place-items:center}
+.app-summary{border:1px solid #aaa;border-radius:3px;margin:6px 0 8px;overflow:hidden}.app-summary-main{display:grid;grid-template-columns:54px 1fr auto;gap:10px;padding:9px 10px;align-items:center}.org-tile{width:42px;height:42px;border:1px solid #bbb;display:grid;place-items:center;color:#176a96;font-weight:700;font-size:10px;background:#fafafa}.app-summary-name{font-size:14px;color:#067caf;text-decoration:underline;font-weight:700}.app-summary-meta{font-size:10px;color:#555;margin-top:2px}.app-summary-status{font-size:10px;margin-top:6px}.app-summary-foot{background:#d4d4d4;text-align:center;padding:5px;font-size:10px;color:#444;}
+.ca-link{color:#087fb6;text-decoration:underline;cursor:pointer}.ca-chevron{font-size:15px;color:#333}
+
+/* Table/list */
+.table{font-size:11px}.table th{font-size:9px;background:#f4f4f4;color:#555;padding:7px 8px;letter-spacing:0}.table td{padding:9px 8px}.table .name{color:#087daf;text-decoration:underline;font-weight:700}.table tr:hover td{background:#fafafa}
+.deadline-item{grid-template-columns:44px 1fr auto;padding:9px 0}.datebox{border-radius:2px;padding:4px}.datebox b{font-size:15px;color:#222}.datebox span{font-size:8px}.deadline-name{font-size:12px;color:#222}.deadline-sub{font-size:10px}
+
+/* Form pages */
+.form-layout{display:block}.section-nav{display:none}.form-card{border:0;border-radius:0;padding:0;min-height:0}.breadcrumb{font-size:9px;color:#686868;margin-bottom:6px}.form-card h2{font-size:26px;margin:0 0 7px;color:#222}.status-line{font-size:11px;margin:0 0 24px;color:#555}.status-line:before{content:"";display:inline-block;width:12px;height:12px;border:1.5px dotted #078dca;border-radius:50%;vertical-align:-2px;margin-right:6px}.field{margin-bottom:22px;max-width:420px}.field label{font-size:12px;font-weight:400;color:#333;margin-bottom:7px}.field input,.field select,.field textarea{border:1px solid #555;border-radius:2px;background:#fff;padding:8px 9px;font-size:12px;box-shadow:none}.field input,.field select{height:37px}.field textarea{min-height:115px;line-height:1.45}.field input:focus,.field textarea:focus,.field select:focus{border-color:#097eb6;box-shadow:0 0 0 1px #097eb6}.form-grid{grid-template-columns:300px 300px;gap:0 22px}.form-grid .field{max-width:300px}.field.full{grid-column:1/3;max-width:622px}.req{color:#cc2147}.hint{font-size:9px;color:#777;margin-top:5px}.count{font-size:9px;color:#777;font-weight:400}.form-actions{border-top:1px solid #eee;margin-top:26px;padding-top:17px;}
+
+/* Discovery becomes Common App college-search style */
+.filters{display:grid;grid-template-columns:1fr;gap:8px;margin-bottom:10px}.search{border:0;background:transparent;padding:0}.search span{display:none}.search input{border:1px solid #555;height:36px;border-radius:2px;width:100%;padding:8px}.filters select{display:none}.club-grid{display:block}.club-card{display:grid;grid-template-columns:47px 1fr auto;gap:8px;align-items:center;padding:6px 7px;margin-bottom:6px;border-radius:3px;min-height:53px}.club-card:hover{box-shadow:none;border-color:#777;transform:none}.club-head{display:contents}.club-logo{width:43px;height:39px;border-radius:0;border:1px solid #ccc;background:#fafafa;color:#176a96;font-size:10px}.club-head h3{font-size:12px;margin:0;color:#077dae;text-decoration:underline}.club-meta{font-size:9px}.club-desc,.tag-row{display:none}.club-actions{border:0;padding:0;margin:0;gap:10px}.club-actions .club-meta{display:none}.club-actions .btn{background:#0c84c6;color:#fff;border-color:#0c84c6;min-width:76px}.club-actions .btn:not(.blue){background:white;color:#333;border-color:#555}.empty{font-size:12px;padding:30px}
+
+/* Help panel */
+.help-head{font-size:17px;font-weight:700;padding:14px 16px;border-bottom:1px solid #d8d8d8;display:flex;gap:7px;align-items:center}.help-body{padding:15px 16px 18px;font-size:11px;color:#555}.help-body label{display:block;color:#333;margin-bottom:4px}.help-search{display:grid;grid-template-columns:1fr 35px;height:35px;margin-bottom:4px}.help-search input{min-width:0;border:1px solid #555;border-right:0;border-radius:0;padding:7px}.help-search button{border:1px solid #555;background:white;font-size:18px}.help-note{font-size:9px;color:#888;line-height:1.4}.help-section{margin-top:19px;line-height:1.4}.help-section b{font-size:11px;color:#333}.help-link{display:block;color:#087fac;text-decoration:underline;margin-top:7px}.help-all{border-top:1px solid #ddd;margin:16px -16px -18px;padding:12px 16px 13px;color:#087fac;text-decoration:underline;}
+
+/* builder/reviewer tweaks */
+.builder-layout,.review-grid{grid-template-columns:1fr;gap:16px}.builder-side{display:grid;grid-template-columns:1fr 1fr;gap:10px}.question-card{padding:12px;margin-bottom:8px}.common-field{padding:8px 0}.toggle{transform:scale(.88)}.review-grid aside{display:grid;grid-template-columns:1fr 1fr;gap:10px}.rating{gap:5px}.score{border-radius:2px;width:34px;height:32px}.score.active{background:#0c84c6;border-color:#0c84c6}.modal{border-radius:5px;box-shadow:0 5px 20px rgba(0,0,0,.25)}.modal-backdrop{background:rgba(0,0,0,.36)}.toast{background:#333;border-radius:3px;box-shadow:0 3px 10px rgba(0,0,0,.25);font-size:11px}.toast b{color:white}
+
+/* Landing: restrained login/product switcher */
+.landing{background:linear-gradient(180deg,var(--ca-bg-top),var(--ca-bg-bottom));padding:28px;}.landing-card{width:820px;grid-template-columns:1fr;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.25);border:1px solid rgba(0,0,0,.25)}.landing-left{padding:44px 70px 48px}.landing-right{display:none}.landing .brand{justify-content:center;margin-bottom:35px}.eyebrow{text-align:center;margin-top:0;color:#555;letter-spacing:.04em;font-size:10px}.landing h1{text-align:center;font-size:31px;line-height:1.1;color:#222;letter-spacing:0;margin:9px 0 12px}.landing p{text-align:center;font-size:13px;line-height:1.55;color:#555;max-width:600px;margin:0 auto}.role-grid{gap:9px;margin-top:27px}.role-card{border:1px solid #888;border-radius:4px;min-height:104px;padding:17px;background:#fff;box-shadow:none}.role-card:hover{transform:none;box-shadow:none;border-color:#111;background:#fafafa}.role-icon{display:none}.role-card strong{font-size:14px;color:#087caf;margin-bottom:5px;text-decoration:underline}.role-card span{font-size:11px;color:#555}.footer-note{font-size:9px}
+
+@media(max-width:1060px){.app-stage,.app-stage.detail-stage{grid-template-columns:250px minmax(0,1fr)}.help-panel{display:none}.app-footer{width:calc(100vw - 44px)}.sidebar{height:calc(100vh - 70px)}}
+@media(max-width:760px){.shell{padding:0;background:#fff}.app-stage,.app-stage.detail-stage{width:100%;display:block}.sidebar{position:static;height:auto;border-radius:0;box-shadow:none;border-width:0 0 1px}.workspace{border:0;border-radius:0;box-shadow:none;min-height:100vh}.sidebar:not(.detail){display:block}.side-user{display:none}.nav-wrap nav{display:flex;overflow:auto}.portal-label{display:none}.detail-stage .sidebar{display:none}.hero{padding-left:24px}.hero:before{display:none}.grid-4{grid-template-columns:1fr 1fr}.form-grid{grid-template-columns:1fr}.form-grid .field,.field.full{grid-column:auto;max-width:none}.app-footer{display:none}}
+
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const seed = {
+  role: null,
+  applicant: {
+    profile: {
+      firstName:'Maya', lastName:'Patel', preferred:'Maya', pronouns:'she/her', email:'maya.patel@unc.edu', phone:'(919) 555-0147',
+      year:'First-year', major:'Business Administration', secondMajor:'Computer Science', gpa:'3.88', hometown:'Charlotte, NC',
+      linkedin:'linkedin.com/in/mayapatel', resume:'Maya_Patel_Resume.pdf', bio:'I’m a first-year interested in investing, startups, and building products that make complicated systems easier to navigate.',
+      experience:'Founder, PocketPilot — built a student budgeting app used by 800+ students.\nPresident, High School Investment Club — led 40 members and managed a $12K paper portfolio.'
+    },
+    commonAnswers:{
+      leadership:'I like ambiguous problems where someone has to impose structure. On teams, I usually become the person translating ideas into a concrete plan, timeline, and next action.',
+      teamwork:'My strongest teams are candid, fast-moving, and low-ego. I contribute by asking questions early, communicating blockers quickly, and volunteering for the unglamorous work that keeps execution moving.'
+    },
+    saved:['ufs','sep','180dc','wxyc'],
+    applications:{
+      ufs:{status:'Submitted',progress:100,answers:{q1:'I want to join UFS because I’m looking for a serious finance community that combines technical development with peers who are equally motivated to learn.',q2:'I would contribute a builder’s perspective from shipping products and running investment-club programming.'}},
+      sep:{status:'In progress',progress:68,answers:{q1:'SEP appeals to me because it sits at the intersection of entrepreneurship, community, and execution.',q2:''}},
+      '180dc':{status:'Not started',progress:20,answers:{q1:'',q2:''}},
+      wxyc:{status:'Not started',progress:20,answers:{q1:'',q2:''}}
+    }
+  },
+  club:{
+    orgName:'Carolina Venture Society', acronym:'CVS', category:'Entrepreneurship', contact:'recruiting@carolinaventure.org',
+    cycleName:'Fall 2026 General Membership', deadline:'2026-09-12', status:'Published',
+    fields:{name:true,email:true,phone:true,year:true,major:true,gpa:false,resume:true,linkedin:true,bio:false,experience:true},
+    questions:[
+      {id:'q1',type:'Long answer',prompt:'Why are you interested in Carolina Venture Society?',required:true,limit:200},
+      {id:'q2',type:'Long answer',prompt:'Tell us about something you built, organized, or improved.',required:true,limit:250},
+      {id:'q3',type:'Short answer',prompt:'What startup or technology trend are you currently obsessed with?',required:false,limit:80}
+    ],
+    applicants:[
+      {id:1,name:'Alex Chen',year:'First-year',major:'Economics + CS',submitted:'Aug 29',score:4,status:'Review',progress:100,email:'alex.chen@unc.edu',answers:['I want a community where building is normal, not exceptional. I’ve been prototyping a scheduling tool for student orgs and want peers who will challenge the assumptions behind it.','I rebuilt my high school robotics team’s sponsor outreach process, taking it from scattered spreadsheets to one CRM and generating $8,000 in new sponsorships.','Agentic workflows for small businesses.']},
+      {id:2,name:'Jordan Williams',year:'Sophomore',major:'Business Administration',submitted:'Aug 29',score:5,status:'Advance',progress:100,email:'jordan.w@unc.edu',answers:['CVS feels like the highest-density place on campus for students who default to making things.','I ran a 70-person campus thrift pop-up, negotiated with 12 vendors, and broke even on the first event.','Vertical AI.']},
+      {id:3,name:'Sofia Martinez',year:'First-year',major:'Statistics',submitted:'Aug 30',score:0,status:'Unreviewed',progress:100,email:'sofia.m@unc.edu',answers:['I’m looking for a place to turn curiosity about entrepreneurship into actual reps.','I automated volunteer scheduling for my food pantry with a simple Python script and reduced weekly admin time by roughly three hours.','Prediction markets.']},
+      {id:4,name:'Ethan Kim',year:'Junior',major:'Computer Science',submitted:'Draft',score:0,status:'Incomplete',progress:61,email:'ethan.k@unc.edu',answers:['','','']}
+    ]
+  }
+};
+
+const clubs = [
+{id:'ufs',name:'Undergraduate Finance Society',abbr:'UFS',category:'Finance',deadline:'Sep 4',desc:'Technical development, investing education, and community for students exploring finance careers.',selective:'Open application',questions:2},
+{id:'pmt',name:'Portfolio Management Team',abbr:'PMT',category:'Investing',deadline:'Sep 6',desc:'Student investment group focused on fundamental research, stock pitches, and portfolio management.',selective:'Selective',questions:4},
+{id:'chf',name:'Carolina Hedge Fund',abbr:'CHF',category:'Investing',deadline:'Sep 8',desc:'Long/short equity research and investment training for students interested in public markets.',selective:'Selective',questions:3},
+{id:'sep',name:'Sigma Eta Pi',abbr:'ΣΗΠ',category:'Entrepreneurship',deadline:'Sep 9',desc:'Entrepreneurship society for students who want to build, learn, and grow alongside other founders.',selective:'Rush + application',questions:2},
+{id:'180dc',name:'180 Degrees Consulting',abbr:'180',category:'Consulting',deadline:'Sep 10',desc:'Social-impact consulting teams working with nonprofits and mission-driven organizations.',selective:'Selective',questions:3},
+{id:'wxyc',name:'WXYC 89.3 FM',abbr:'WXYC',category:'Media',deadline:'Sep 11',desc:'UNC’s student-run radio station, broadcasting adventurous music and programming around the clock.',selective:'Selective',questions:3},
+{id:'cira',name:'Carolina International Relations Association',abbr:'CIRA',category:'International Relations',deadline:'Sep 14',desc:'Model UN, conferences, global affairs programming, and student leadership.',selective:'Open application',questions:2},
+{id:'kdance',name:'UNC K-Dance',abbr:'KD',category:'Arts',deadline:'Sep 15',desc:'K-pop dance performance, choreography, and community for dancers of varied experience levels.',selective:'Audition',questions:1},
+{id:'mahjong',name:'Carolina Mahjong Club',abbr:'麻',category:'Community',deadline:'Rolling',desc:'Casual mahjong meetups, beginner teaching, and tournaments for the Carolina community.',selective:'Open',questions:0}
+];
+
+let state = JSON.parse(localStorage.getItem('heelapply-state')||'null') || seed;
+let route = 'landing';
+let profileSection='personal';
+let appClubId='sep';
+let reviewId=1;
+
+function persist(){localStorage.setItem('heelapply-state',JSON.stringify(state))}
+function esc(s=''){return String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]))}
+function toast(msg){const t=document.createElement('div');t.className='toast';t.innerHTML=msg;document.body.appendChild(t);setTimeout(()=>t.remove(),2200)}
+function setRole(role){state.role=role;persist();route=role==='applicant'?'applicant-dashboard':'club-dashboard';render()}
+function resetDemo(){localStorage.removeItem('heelapply-state');state=JSON.parse(JSON.stringify(seed));route='landing';render();toast('Demo data reset')}
+
+function svgIcon(name){
+ const paths={home:'<path d="M3 10.5 10 4l7 6.5v6.5H6v-6.5"/><path d="M8.5 17v-4.5h3V17"/>',doc:'<path d="M5 2.5h7l3 3V17.5H5z"/><path d="M12 2.5v4h3"/><path d="M7.5 10h5M7.5 13h5"/>',cap:'<path d="M2.5 7.5 10 4l7.5 3.5L10 11z"/><path d="M5.5 9.3v4c2.5 2 6.5 2 9 0v-4"/>',search:'<circle cx="8.5" cy="8.5" r="4.5"/><path d="m12 12 4 4"/>',money:'<circle cx="10" cy="10" r="6.5"/><path d="M10 6.5v7M12 8c-.6-.7-1.4-1-2.1-1-1 0-1.8.5-1.8 1.3 0 2.1 4.1 1 4.1 3.4 0 .9-.9 1.5-2.1 1.5-.9 0-1.7-.3-2.4-1"/>',people:'<circle cx="7" cy="7" r="2.4"/><circle cx="13.5" cy="8" r="2"/><path d="M2.8 16c.4-3 2-4.5 4.3-4.5S11 13 11.4 16M11.5 12c2.3-.2 4 1.2 4.5 3.6"/>',edit:'<path d="M4 15.5 5 12l8-8 3 3-8 8z"/><path d="m11.8 5.2 3 3"/>',gear:'<circle cx="10" cy="10" r="2.5"/><path d="M10 2.5v2M10 15.5v2M2.5 10h2M15.5 10h2M4.7 4.7l1.4 1.4M13.9 13.9l1.4 1.4M15.3 4.7l-1.4 1.4M6.1 13.9l-1.4 1.4"/>',logout:'<path d="M8 4H4v12h4M12 7l4 3-4 3M7 10h9"/>'};
+ return `<svg viewBox="0 0 20 20" aria-hidden="true">${paths[name]||paths.doc}</svg>`
+}
+function icon(name){return `<span class="nav-icon">${svgIcon(name)}</span>`}
+function helpPanel(){return `<aside class="help-panel"><div class="help-head"><span style="font-size:15px">ⓘ</span> Help & support</div><div class="help-body"><label>Search FAQs</label><div class="help-search"><input aria-label="Search FAQs"><button onclick="toast('Help search is mocked in this MVP.')">⌕</button></div><div class="help-note">Search takes you to the HeelApply student solution center</div><div class="help-section"><b>Need help?</b><br>Please use the links below to look for an answer to your question. Answers to most questions can be found here.<a class="help-link" href="#" onclick="toast('Help content is mocked in this MVP.');return false">⌄ Read full answer</a></div><a class="help-all" href="#" onclick="toast('Help topics are mocked in this MVP.');return false">All help topics ↗</a></div></aside>`}
+function standardSidebar(role){
+ const applicant=role==='applicant';
+ const user=applicant?`${esc(state.applicant.profile.firstName)} ${esc(state.applicant.profile.lastName)}`:esc(state.club.orgName);
+ const items=applicant?[
+   ['applicant-dashboard','home','Dashboard'],['LABEL','APPLY',''],['profile','doc','My HeelApply Profile'],['applications','cap','My Clubs'],['LABEL','EXPLORE',''],['explore','search','Club search']
+ ]:[
+   ['club-dashboard','home','Dashboard'],['LABEL','RECRUIT',''],['builder','doc','Application'],['applicants','people','Applicants'],['LABEL','MANAGE',''],['club-settings','gear','Organization']
+ ];
+ return `<aside class="sidebar"><div class="side-brand"><div class="brand">HeelApply<div class="brand-mark">H</div></div></div><div class="nav-wrap"><nav>${items.map(i=>i[0]==='LABEL'?`<div class="portal-label">${i[1]}</div>`:`<a href="#" class="nav-item ${route===i[0]?'active':''}" onclick="go('${i[0]}');return false">${icon(i[1])}<span>${i[2]}</span></a>`).join('')}</nav></div><div class="sidebar-spacer"></div><div class="side-user"><button class="link-btn" onclick="switchPortal()">⇄ &nbsp;Switch portal</button><button class="link-btn" onclick="resetDemo()">↻ &nbsp;Reset demo</button><div class="user-mini"><div class="avatar">${user[0]}</div><div><strong>${user}</strong><span>${applicant?'UNC applicant · PID 730001234':'Organization portal'}</span></div></div></div></aside>`;
+}
+function detailSidebar(role){
+ const isProfile=route==='profile'; const c=clubs.find(x=>x.id===appClubId)||clubs[0];
+ const title=isProfile?'My HeelApply Profile':esc(c.name);
+ const pitems=[['personal','Personal Information'],['academics','Academics'],['experience','Experience'],['resume','Resume & Links'],['reusable','Reusable Answers']];
+ const appitems=[['shared','Shared profile'],['questions','Club questions'],['review','Review and Submit']];
+ const subs=isProfile?pitems:appitems;
+ return `<aside class="sidebar detail"><div class="detail-logo"><div class="brand">HeelApply<div class="brand-mark">H</div></div></div><div class="icon-rail"><button class="rail-button" onclick="go('applicant-dashboard')">${svgIcon('home')}</button><button class="rail-button ${isProfile?'active':''}" onclick="go('profile')">${svgIcon('doc')}</button><button class="rail-button ${!isProfile?'active':''}" onclick="go('applications')">${svgIcon('cap')}</button><button class="rail-button" onclick="go('explore')">${svgIcon('search')}</button><div class="rail-bottom"><button class="rail-button" onclick="switchPortal()">${svgIcon('gear')}</button><button class="rail-button" onclick="resetDemo()">${svgIcon('logout')}</button></div></div><div class="detail-menu"><div class="detail-menu-inner"><div class="detail-title">${title}</div><div class="detail-group"><div class="detail-group-head"><span style="font-size:12px">⌃</span><span class="status-dot done"></span><b>${isProfile?'Profile':'Application'}</b></div>${subs.map((x,i)=>{let active=isProfile?profileSection===x[0]:(route==='application-review'?i===2:i===1);let done=isProfile?i<4:(i===0||(state.applicant.applications[appClubId]?.status==='Submitted'));return `<a class="detail-sub ${active?'active':''}" href="#" onclick="${isProfile?`setProfileSection('${x[0]}')`:(i===1?`go('application-detail')`:i===0?`previewProfile()`:`go('application-review')`)};return false"><span class="status-dot ${done?'done':''}"></span>${x[1]}</a>`}).join('')}</div>${isProfile?`<div class="detail-group"><div class="detail-group-head"><span>⌄</span><span class="status-dot"></span>Organizations</div></div>`:''}</div></div></aside>`;
+}
+function shell(role,content){
+ const detail=role==='applicant' && ['profile','application-detail','application-review'].includes(route);
+ return `<div class="shell"><div class="app-stage ${detail?'detail-stage':''}">${detail?detailSidebar(role):standardSidebar(role)}<main class="workspace">${content}</main>${helpPanel()}</div><div class="app-footer"><div class="footer-links"><span>Need help?</span><span>System requirements</span><span>Accessibility information</span><span>Terms of use</span><span>Privacy policy</span></div><div>© 2026 HeelApply · UNC student project</div></div></div>`;
+}
+function go(r){route=r;render();window.scrollTo(0,0)}
+function switchPortal(){setRole(state.role==='applicant'?'club':'applicant')}
+
+function landing(){return `<div class="landing"><div class="landing-card"><section class="landing-left"><div class="brand">HeelApply<div class="brand-mark">H</div></div><div class="eyebrow">UNC student organizations</div><h1>One application workspace<br>for every club.</h1><p>Create a reusable student profile or publish an organization application. HeelApply keeps shared information in one place and leaves each club to ask only what is unique to its process.</p><div class="role-grid"><button class="role-card" onclick="setRole('applicant')"><strong>Continue as an applicant</strong><span>Complete your shared profile, add organizations, track requirements, and submit club-specific responses.</span></button><button class="role-card" onclick="setRole('club')"><strong>Continue as an organization</strong><span>Choose common-profile fields, publish supplemental questions, and review standardized applications.</span></button></div><div class="footer-note" style="margin-top:22px">Interactive browser prototype · information is stored locally on this device</div></section></div></div>`}
+function applicantDashboard(){
+ const apps=state.applicant.applications; const submitted=Object.values(apps).filter(a=>a.status==='Submitted').length;
+ const progressItems=[['Profile',1],['Academics',1],['Experience',1],['Resume',1],['Answer bank',0]];
+ return shell('applicant',`<div class="content"><section class="hero"><h1>Good evening,<br>${esc(state.applicant.profile.firstName)}!</h1></section><div class="dashboard-section"><h2>⌃ &nbsp;My HeelApply Profile</h2><div style="font-size:10px;color:#555;margin-left:19px">4/5 sections complete</div><div class="progress" style="margin:4px 0 0 19px"><span style="width:80%"></span></div><div class="ca-progress-links" style="margin-left:19px">${progressItems.map(x=>`<div><div class="ca-circle ${x[1]?'done':''}"></div>${x[0]}</div>`).join('')}</div></div><div class="dashboard-section"><h2>⌃ &nbsp;My Clubs</h2><div style="font-size:10px;color:#555;margin-left:19px">${state.applicant.saved.length} organizations on my list</div><div class="progress" style="margin:4px 0 6px 19px"><span style="width:${Math.max(18,submitted/state.applicant.saved.length*100)}%"></span></div><div style="margin-left:19px;font-size:10px;color:#555"><span style="color:var(--ca-green)">◈</span> ${submitted} submitted &nbsp;&nbsp;&nbsp;&nbsp; <span style="color:#0b93cf">◌</span> ${state.applicant.saved.length-submitted} in progress</div><div style="margin:9px 0 0 19px"><a href="#" class="ca-link" onclick="go('applications');return false">⌄ Show clubs</a></div><div style="margin:12px 0 0 19px"><button class="btn" onclick="go('applications')">Go to My Clubs</button></div></div></div>`)
+}
+function appRow(id){const c=clubs.find(x=>x.id===id)||clubs[0];const a=state.applicant.applications[id]||{status:'Not started',progress:20};let p=a.status==='Submitted'?'green':a.status==='In progress'?'amber':'gray';return `<tr><td><span class="name">${c.name}</span><div class="club-meta">${c.category}</div></td><td>${c.deadline}</td><td><span class="pill ${p}">${a.status}</span></td><td style="min-width:130px"><div class="progress blue" style="height:7px"><span style="width:${a.progress}%"></span></div><div class="club-meta" style="margin-top:5px">${a.progress}%</div></td><td><button class="btn small" onclick="openApplication('${id}')">${a.status==='Submitted'?'View':'Continue'}</button></td></tr>`}
+
+function profile(){
+ const sec={personal:['Personal Information','The basics most organizations ask every time.'],academics:['Academics','Reusable university and academic information.'],experience:['Experience','A compact snapshot organizations can request.'],resume:['Resume & Links','Upload once and reuse across applications.'],reusable:['Reusable Answers','Optional private answer bank for recurring prompts.']}[profileSection];
+ let body=''; const p=state.applicant.profile;
+ if(profileSection==='personal') body=`<div class="field"><label>Legal first/given name <span class="req">*</span></label><input id="firstName" value="${esc(p.firstName)}"></div><div class="field"><label>Would you like to share a different first name that people call you?</label><div style="display:grid;gap:8px"><label style="font-weight:400"><input type="radio" name="pref" ${p.preferred?'checked':''} style="width:auto;height:auto"> Yes</label><label style="font-weight:400"><input type="radio" name="pref" style="width:auto;height:auto"> No</label></div><button class="btn small" style="margin-top:9px">Clear answer</button></div><div class="field"><label>Preferred first name</label><input id="preferred" value="${esc(p.preferred)}"></div><div class="field"><label>Last/family/surname <span class="req">*</span></label><input id="lastName" value="${esc(p.lastName)}"></div><div class="field"><label>UNC email <span class="req">*</span></label><input id="email" value="${esc(p.email)}"></div><div class="field"><label>Phone</label><input id="phone" value="${esc(p.phone)}"></div><div class="field"><label>Hometown</label><input id="hometown" value="${esc(p.hometown)}"></div>`;
+ if(profileSection==='academics') body=`<div class="field"><label>Class year <span class="req">*</span></label><select id="year"><option>${esc(p.year)}</option><option>First-year</option><option>Sophomore</option><option>Junior</option><option>Senior</option></select></div><div class="field"><label>Primary major <span class="req">*</span></label><input id="major" value="${esc(p.major)}"></div><div class="field"><label>Second major / minor</label><input id="secondMajor" value="${esc(p.secondMajor)}"></div><div class="field"><label>UNC GPA</label><input id="gpa" value="${esc(p.gpa)}"><div class="hint">Only shared with organizations that explicitly request GPA.</div></div>`;
+ if(profileSection==='experience') body=`<div class="field"><label>Short profile</label><textarea id="bio" maxlength="400">${esc(p.bio)}</textarea><div class="hint">A compact introduction for organizations that want context without requiring another essay.</div></div><div class="field"><label>Selected experience</label><textarea id="experience" style="min-height:220px">${esc(p.experience)}</textarea></div>`;
+ if(profileSection==='resume') body=`<div style="border:1px solid #aaa;padding:13px;max-width:420px;margin-bottom:22px"><b>▧ ${esc(p.resume)}</b><div class="hint">PDF · uploaded Aug 28, 2026</div><button class="btn small" style="margin-top:9px" onclick="fakeUpload()">Replace</button></div><div class="field"><label>LinkedIn URL</label><input id="linkedin" value="${esc(p.linkedin)}"></div><div class="field"><label>Portfolio / personal site</label><input id="portfolio" placeholder="https://"></div>`;
+ if(profileSection==='reusable') body=`<div class="field"><label>How do you approach leadership or ambiguity?</label><textarea id="leadership" maxlength="1200">${esc(state.applicant.commonAnswers.leadership)}</textarea><div class="hint">Private answer bank. HeelApply never sends this unless you choose to use it.</div></div><div class="field"><label>What do you value in a team?</label><textarea id="teamwork" maxlength="1200">${esc(state.applicant.commonAnswers.teamwork)}</textarea></div>`;
+ return shell('applicant',`<div class="content"><div class="breadcrumb">My HeelApply Profile | ${sec[0]==='Personal Information'?'Profile':sec[0]}</div><div class="header-row"><div><h1>${sec[0]}</h1><div class="status-line">${profileSection==='reusable'?'Optional':'In progress'}</div></div><button class="btn" onclick="previewProfile()">Preview</button></div>${body}<div class="form-actions"><button class="btn" onclick="prevProfile()">Back</button><button class="btn primary" style="margin-left:8px" onclick="saveProfile()">Continue</button></div></div>`)
+}
+function setProfileSection(s){profileSection=s;render()}
+function profileOrder(){return ['personal','academics','experience','resume','reusable']}
+function prevProfile(){let a=profileOrder(),i=a.indexOf(profileSection);if(i>0){profileSection=a[i-1];render()}else go('applicant-dashboard')}
+function saveProfile(){const ids=['firstName','lastName','preferred','pronouns','email','phone','hometown','year','major','secondMajor','gpa','bio','experience','linkedin'];ids.forEach(id=>{let el=document.getElementById(id);if(el)state.applicant.profile[id]=el.value});['leadership','teamwork'].forEach(id=>{let el=document.getElementById(id);if(el)state.applicant.commonAnswers[id]=el.value});persist();toast('<b>Saved.</b> Your common profile is updated.');let a=profileOrder(),i=a.indexOf(profileSection);if(i<a.length-1){profileSection=a[i+1];render()}}
+function fakeUpload(){toast('Upload mocked in this frontend MVP.')}
+function previewProfile(){showModal('Applicant profile preview',`<div class="answer"><div class="prompt">STUDENT</div><p><b>${esc(state.applicant.profile.firstName)} ${esc(state.applicant.profile.lastName)}</b><br>${esc(state.applicant.profile.year)} · ${esc(state.applicant.profile.major)}<br>${esc(state.applicant.profile.email)}</p></div><div class="answer"><div class="prompt">ABOUT</div><p>${esc(state.applicant.profile.bio)}</p></div><div class="answer"><div class="prompt">SELECTED EXPERIENCE</div><p style="white-space:pre-line">${esc(state.applicant.profile.experience)}</p></div>`)}
+
+function explore(){
+ return shell('applicant',`<div class="content"><div class="header-row"><div><h1>Club search</h1></div><button class="btn">Application Requirements</button></div><div class="field" style="max-width:none;margin-bottom:8px"><label>Organization or category name</label><div class="search"><input id="clubSearch" placeholder="" oninput="filterClubs()"></div><div class="hint">Search student organizations currently accepting HeelApply applications</div></div><button class="btn small" style="margin:3px 0 15px" onclick="toast('Filters are mocked in this MVP.')">▽ More filters</button><div style="display:flex;justify-content:space-between;font-size:10px;margin-bottom:6px"><span>${clubs.length} results</span><span>Sort by: Organization name⌄</span></div><div id="clubGrid" class="club-grid">${clubCards(clubs)}</div></div>`)
+}
+function clubCards(list){return list.map(c=>`<div class="club-card"><div class="club-logo">${esc(c.abbr)}</div><div><h3>${esc(c.name)}</h3><div class="club-meta">${esc(c.category)} · Deadline ${esc(c.deadline)}</div></div><div class="club-actions"><button class="btn small ${state.applicant.saved.includes(c.id)?'':'blue'}" onclick="toggleClub('${c.id}')">${state.applicant.saved.includes(c.id)?'On my list':'+ Add'}</button></div></div>`).join('')}
+function filterClubs(){let q=document.getElementById('clubSearch').value.toLowerCase(),cat=document.getElementById('catFilter').value,st=document.getElementById('statusFilter').value;let f=clubs.filter(c=>(c.name+' '+c.category+' '+c.desc).toLowerCase().includes(q)&&(!cat||c.category===cat)&&(!st||c.selective.toLowerCase().includes(st.toLowerCase())));document.getElementById('clubGrid').innerHTML=f.length?clubCards(f):`<div class="empty"><strong>No clubs found</strong>Try another keyword or filter.</div>`}
+function toggleClub(id){let i=state.applicant.saved.indexOf(id);if(i>=0){state.applicant.saved.splice(i,1)}else{state.applicant.saved.push(id);state.applicant.applications[id]={status:'Not started',progress:20,answers:{q1:'',q2:''}}}persist();render();toast(i>=0?'Removed from My Clubs':'<b>Added.</b> Application is now in your dashboard.')}
+
+function applications(){return shell('applicant',`<div class="content"><div class="header-row"><div><div class="breadcrumb">My Clubs</div><h1>Overview</h1></div><button class="btn" onclick="go('explore')">Application requirements</button></div><div style="display:flex;justify-content:flex-end;font-size:10px;margin:4px 0 7px">Sort by: Organization name⌄</div>${state.applicant.saved.map(id=>{let c=clubs.find(x=>x.id===id),a=state.applicant.applications[id]||{status:'Not started'};return `<div class="app-summary"><div class="app-summary-main"><div class="org-tile">${esc(c.abbr)}</div><div><a href="#" class="app-summary-name" onclick="openApplication('${id}');return false">${esc(c.name)}</a><div class="app-summary-meta">Fall 2026 · Deadline ${esc(c.deadline)}</div><div class="app-summary-status">${a.status==='Submitted'?'▧':'✎'} &nbsp;Application – ${esc(a.status)}</div></div><span class="ca-chevron">ⓘ &nbsp;×</span></div><div class="app-summary-foot" onclick="openApplication('${id}')">Show more details⌄</div></div>`}).join('')}</div>`)}
+function openApplication(id){appClubId=id;route='application-detail';render()}
+function applicationDetail(){let c=clubs.find(x=>x.id===appClubId)||clubs[0],a=state.applicant.applications[appClubId]||{status:'Not started',progress:20,answers:{}};let submitted=a.status==='Submitted';return shell('applicant',`<div class="content"><div class="breadcrumb">My Clubs | ${esc(c.name)} | Application</div><div class="header-row"><div><h1>Questions</h1></div><button class="btn" onclick="previewProfile()">Preview</button></div><p style="font-size:12px;margin:0 0 24px">The questions on this page are being asked by ${esc(c.name)}.</p><div class="field"><label>Why are you interested in ${esc(c.name)}? <span class="req">*</span></label><textarea id="q1" ${submitted?'disabled':''}>${esc(a.answers?.q1||'')}</textarea><div class="hint">200 word maximum</div><button class="btn small" style="margin-top:8px" onclick="useReusable('leadership','q1')" ${submitted?'disabled':''}>Use saved response</button></div><div class="field"><label>What would you contribute to our community? <span class="req">*</span></label><textarea id="q2" ${submitted?'disabled':''}>${esc(a.answers?.q2||'')}</textarea><div class="hint">150 word maximum</div><button class="btn small" style="margin-top:8px" onclick="useReusable('teamwork','q2')" ${submitted?'disabled':''}>Use saved response</button></div><div style="font-size:10px;color:#555;margin:3px 0 16px">Your shared profile supplies name, UNC email, class year, major, resume, LinkedIn, and selected experience.</div><button class="btn primary" onclick="submitApplication()" ${submitted?'disabled':''}>${submitted?'Submitted':'Continue'}</button><button class="btn" style="margin-left:7px" onclick="saveApplication()" ${submitted?'disabled':''}>Save draft</button></div>`)}
+function useReusable(key,target){document.getElementById(target).value=state.applicant.commonAnswers[key];toast('Copied from your private answer bank.')}
+function saveApplication(){let a=state.applicant.applications[appClubId]||{};a.answers={q1:document.getElementById('q1').value,q2:document.getElementById('q2').value};a.status='In progress';a.progress=68;state.applicant.applications[appClubId]=a;persist();toast('<b>Draft saved.</b> Browser-only for this MVP.');render()}
+function submitApplication(){let q1=document.getElementById('q1')?.value.trim(),q2=document.getElementById('q2')?.value.trim();if(!q1||!q2){toast('Finish both required questions first.');return}let a=state.applicant.applications[appClubId]||{};a.answers={q1,q2};a.status='In progress';a.progress=85;state.applicant.applications[appClubId]=a;persist();go('application-review')}
+function applicationReview(){let c=clubs.find(x=>x.id===appClubId)||clubs[0],a=state.applicant.applications[appClubId]||{answers:{}};return shell('applicant',`<div class="content"><div class="breadcrumb">My Clubs | ${esc(c.name)} | Application</div><h1 style="font-size:26px;margin:0 0 19px">Review and Submit – HeelApply</h1><p style="font-size:12px;line-height:1.45;margin-bottom:18px">You are ready to review and submit your application to ${esc(c.name)}. The submission process includes the following steps:</p><div style="font-size:12px;line-height:1.5"><p><b>1. Review your application</b><br>Review your shared HeelApply profile and organization-specific responses before submitting.</p><div style="margin:12px 0 20px 12px"><a class="ca-link" href="#" onclick="previewProfile();return false">Preview shared profile ↗</a><br><a class="ca-link" href="#" onclick="go('application-detail');return false">Review organization questions</a></div><p><b>2. Confirm shared information</b><br>${esc(c.name)} will receive only the common-profile fields it requested, plus your responses to its supplemental questions.</p><div style="background:#fff9cf;border:1px solid #e0ca55;padding:10px 12px;margin:17px 0 19px;max-width:500px;font-size:11px">△ &nbsp;Your application will not be submitted until you select the final Submit application button below.</div><p><b>3. Submit your application</b><br>After submission, the organization-specific responses are locked for this prototype.</p></div><button class="btn primary" style="margin-top:10px" onclick="confirmSubmit()">Review and Submit</button></div>`)}
+function confirmSubmit(){let a=state.applicant.applications[appClubId]||{};a.answers={q1:document.getElementById('q1')?.value||a.answers?.q1||'',q2:document.getElementById('q2')?.value||a.answers?.q2||''};a.status='Submitted';a.progress=100;state.applicant.applications[appClubId]=a;persist();closeModal();render();toast('<b>Submitted.</b> One less Google Form.')}
+
+function clubDashboard(){
+ const total=state.club.applicants.length,submitted=state.club.applicants.filter(a=>a.progress===100).length,advanced=state.club.applicants.filter(a=>a.status==='Advance').length;
+ return shell('club',`<div class="content"><section class="hero" style="padding-left:24px"><h1 style="color:#045a88">Good evening,<br>${esc(state.club.acronym)}!</h1><p>${esc(state.club.cycleName)}</p></section><div class="dashboard-section"><h2>⌃ &nbsp;Application</h2><div style="font-size:10px;color:#555;margin-left:19px">Published · Deadline ${formatDate(state.club.deadline)}</div><div class="progress" style="margin:4px 0 8px 19px"><span style="width:100%"></span></div><div style="margin-left:19px"><button class="btn" onclick="go('builder')">Go to Application</button></div></div><div class="dashboard-section"><h2>⌃ &nbsp;Applicants</h2><div style="font-size:10px;color:#555;margin-left:19px">${total} applicants · ${submitted} complete · ${advanced} advanced</div><div class="progress" style="margin:4px 0 8px 19px"><span style="width:${submitted/Math.max(total,1)*100}%"></span></div><div style="margin-left:19px"><button class="btn" onclick="go('applicants')">Go to Applicants</button></div></div></div>`)
+}
+function formatDate(d){try{return new Date(d+'T12:00:00').toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'})}catch{return d}}
+
+function builder(){
+ const fields=[['name','Name'],['email','UNC email'],['phone','Phone'],['year','Class year'],['major','Major(s) / minor'],['gpa','UNC GPA'],['resume','Resume'],['linkedin','LinkedIn'],['bio','Short profile'],['experience','Selected experience']];
+ return shell('club',`<div class="content wide"><div class="header-row"><div><h1>Application Builder</h1><p>Create the organization-specific layer. Reuse everything else from HeelApply profiles.</p></div><div style="display:flex;gap:8px"><span class="pill ${state.club.status==='Published'?'green':'amber'}">${esc(state.club.status)}</span><button class="btn primary" onclick="publishApp()">${state.club.status==='Published'?'Update published app':'Publish application'}</button></div></div><div class="builder-layout"><div><div class="card pad section-card"><h3 class="card-title">Application basics</h3><div class="form-grid" style="margin-top:15px"><div class="field"><label>Cycle name</label><input id="cycleName" value="${esc(state.club.cycleName)}"></div><div class="field"><label>Deadline</label><input id="deadline" type="date" value="${esc(state.club.deadline)}"></div></div></div><div class="card pad"><div class="header-row" style="margin-bottom:14px"><div><h3 class="card-title">Club-specific questions</h3><div class="card-sub">Only ask what isn’t already in the common profile.</div></div><button class="btn blue small" onclick="openQuestionModal()">+ Add question</button></div><div id="questionList">${questionList()}</div></div></div><aside class="builder-side"><div class="card pad"><h3 class="card-title">Request from common profile</h3><div class="card-sub">Applicants see exactly which reusable fields your club receives.</div>${fields.map(f=>`<div class="common-field"><div><b style="font-size:12px">${f[1]}</b><div class="hint">Auto-filled if applicant completed it</div></div><button aria-label="toggle" class="toggle ${state.club.fields[f[0]]?'on':''}" onclick="toggleField('${f[0]}',this)"></button></div>`).join('')}</div><div class="card pad" style="margin-top:14px;background:var(--sky)"><b style="color:var(--navy)">Applicant burden</b><div style="font-size:28px;font-weight:900;color:var(--navy);margin:7px 0">${state.club.questions.length} questions</div><div class="hint">vs. re-entering ${Object.values(state.club.fields).filter(Boolean).length} standard profile fields</div></div></aside></div></div>`)
+}
+function questionList(){return state.club.questions.map((q,i)=>`<div class="question-card"><div class="q-top"><div><div class="q-type">${esc(q.type)} · ${q.required?'Required':'Optional'} · ${q.limit} words</div><div class="q-prompt">${i+1}. ${esc(q.prompt)}</div></div><div class="q-controls"><button class="btn small" onclick="editQuestion(${i})">Edit</button><button class="btn danger small" onclick="deleteQuestion(${i})">Delete</button></div></div></div>`).join('')}
+function toggleField(k,el){state.club.fields[k]=!state.club.fields[k];persist();el.classList.toggle('on');render()}
+function openQuestionModal(idx=null){let q=idx===null?{type:'Long answer',prompt:'',required:true,limit:200}:state.club.questions[idx];showModal(idx===null?'Add question':'Edit question',`<div class="field"><label>Question type</label><select id="modalType"><option ${q.type==='Long answer'?'selected':''}>Long answer</option><option ${q.type==='Short answer'?'selected':''}>Short answer</option><option ${q.type==='Multiple choice'?'selected':''}>Multiple choice</option></select></div><div class="field"><label>Prompt</label><textarea id="modalPrompt" style="min-height:90px">${esc(q.prompt)}</textarea></div><div class="form-grid"><div class="field"><label>Word limit</label><input id="modalLimit" type="number" value="${q.limit}"></div><div class="field"><label>Required?</label><select id="modalRequired"><option value="yes" ${q.required?'selected':''}>Yes</option><option value="no" ${!q.required?'selected':''}>No</option></select></div></div>`,`<button class="btn" onclick="closeModal()">Cancel</button><button class="btn primary" onclick="saveQuestion(${idx===null?'null':idx})">Save question</button>`)}
+function editQuestion(i){openQuestionModal(i)}
+function saveQuestion(idx){let q={type:document.getElementById('modalType').value,prompt:document.getElementById('modalPrompt').value.trim(),limit:Number(document.getElementById('modalLimit').value)||200,required:document.getElementById('modalRequired').value==='yes'};if(!q.prompt){toast('Add a prompt first.');return}q.id=idx===null?'q'+Date.now():state.club.questions[idx].id;if(idx===null)state.club.questions.push(q);else state.club.questions[idx]=q;persist();closeModal();render();toast('Question saved.')}
+function deleteQuestion(i){state.club.questions.splice(i,1);persist();render();toast('Question removed.')}
+function publishApp(){let cycle=document.getElementById('cycleName'),deadline=document.getElementById('deadline');if(cycle)state.club.cycleName=cycle.value;if(deadline)state.club.deadline=deadline.value;state.club.status='Published';persist();render();toast('<b>Published.</b> Applicants can now add this club.')}
+
+function applicants(){return shell('club',`<div class="content wide"><div class="header-row"><div><h1>Applicants</h1><p>One standardized review queue — no spreadsheet exports required.</p></div><button class="btn" onclick="exportCsv()">Export CSV</button></div><div class="card"><div class="table-wrap"><table class="table"><thead><tr><th>Applicant</th><th>Year</th><th>Major</th><th>Submitted</th><th>Score</th><th>Status</th><th></th></tr></thead><tbody>${state.club.applicants.map(a=>`<tr><td><span class="name">${esc(a.name)}</span><div class="club-meta">${esc(a.email)}</div></td><td>${esc(a.year)}</td><td>${esc(a.major)}</td><td>${esc(a.submitted)}</td><td>${a.score?`${a.score}/5`:'—'}</td><td><span class="pill ${a.status==='Advance'?'green':a.status==='Incomplete'?'amber':a.status==='Unreviewed'?'gray':'blue'}">${esc(a.status)}</span></td><td><button class="btn small" onclick="reviewApplicant(${a.id})" ${a.progress<100?'disabled':''}>Review</button></td></tr>`).join('')}</tbody></table></div></div></div>`)}
+function reviewApplicant(id){reviewId=id;route='review';render()}
+function review(){let a=state.club.applicants.find(x=>x.id===reviewId);if(!a)return applicants();return shell('club',`<div class="content wide"><div class="header-row"><div><div class="breadcrumb">Applicants / ${esc(a.name)}</div><h1>${esc(a.name)}</h1><p>${esc(a.year)} · ${esc(a.major)} · ${esc(a.email)}</p></div><span class="pill ${a.status==='Advance'?'green':'blue'}">${esc(a.status)}</span></div><div class="review-grid"><div><div class="card pad section-card"><h3 class="card-title">Common profile</h3><div class="grid-3" style="margin-top:15px"><div><div class="q-type">CLASS YEAR</div><b>${esc(a.year)}</b></div><div><div class="q-type">MAJOR</div><b>${esc(a.major)}</b></div><div><div class="q-type">RESUME</div><b style="color:#3b7ca7">View PDF ↗</b></div></div><div class="answer"><div class="prompt">SELECTED EXPERIENCE</div><p>Founder of a student project; campus leadership experience; prior work in community initiatives. <span style="color:#98a2b3">(demo profile content)</span></p></div></div><div class="card pad"><h3 class="card-title">Club-specific responses</h3>${state.club.questions.map((q,i)=>`<div class="answer"><div class="prompt">${esc(q.prompt)}</div><p>${esc(a.answers[i]||'—')}</p></div>`).join('')}</div></div><aside><div class="card pad section-card"><h3 class="card-title">Reviewer score</h3><div class="card-sub">Private to your organization.</div><div class="rating">${[1,2,3,4,5].map(n=>`<button class="score ${a.score===n?'active':''}" onclick="setScore(${n})">${n}</button>`).join('')}</div><div class="field" style="margin-top:18px"><label>Reviewer notes</label><textarea id="reviewNotes" placeholder="Strengths, questions, follow-up…" style="min-height:130px"></textarea></div><button class="btn" onclick="toast('Reviewer note saved locally.')">Save note</button></div><div class="card pad"><h3 class="card-title">Decision pipeline</h3><div style="display:grid;gap:8px;margin-top:14px"><button class="btn" onclick="setApplicantStatus('Review')">Keep in review</button><button class="btn blue" onclick="setApplicantStatus('Advance')">Advance candidate</button><button class="btn danger" onclick="setApplicantStatus('Decline')">Decline</button></div></div></aside></div></div>`)}
+function setScore(n){let a=state.club.applicants.find(x=>x.id===reviewId);a.score=n;if(a.status==='Unreviewed')a.status='Review';persist();render()}
+function setApplicantStatus(s){let a=state.club.applicants.find(x=>x.id===reviewId);a.status=s;persist();render();toast(`Candidate moved to <b>${s}</b>.`)}
+function exportCsv(){let rows=[['Name','Year','Major','Email','Status','Score'],...state.club.applicants.map(a=>[a.name,a.year,a.major,a.email,a.status,a.score])];let csv=rows.map(r=>r.map(v=>`"${String(v).replaceAll('"','""')}"`).join(',')).join('\n');let blob=new Blob([csv],{type:'text/csv'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='heelapply-applicants.csv';a.click();URL.revokeObjectURL(url);toast('CSV exported.')}
+
+function clubSettings(){return shell('club',`<div class="content"><div class="header-row"><div><h1>Organization</h1><p>Basic public information for your recruiting portal.</p></div></div><div class="form-card" style="min-height:auto"><div class="form-grid"><div class="field"><label>Organization name</label><input id="orgName" value="${esc(state.club.orgName)}"></div><div class="field"><label>Acronym</label><input id="acronym" value="${esc(state.club.acronym)}"></div><div class="field"><label>Category</label><input id="category" value="${esc(state.club.category)}"></div><div class="field"><label>Recruiting contact</label><input id="contact" value="${esc(state.club.contact)}"></div></div><div class="form-actions"><span></span><button class="btn primary" onclick="saveOrg()">Save organization</button></div></div></div>`)}
+function saveOrg(){['orgName','acronym','category','contact'].forEach(id=>state.club[id]=document.getElementById(id).value);persist();render();toast('Organization saved.')}
+
+function showModal(title,body,foot='<button class="btn primary" onclick="closeModal()">Done</button>'){let b=document.createElement('div');b.id='modalBackdrop';b.className='modal-backdrop';b.innerHTML=`<div class="modal"><div class="modal-head"><h3>${title}</h3><button class="btn ghost" onclick="closeModal()">✕</button></div><div class="modal-body">${body}</div><div class="modal-foot">${foot}</div></div>`;document.body.appendChild(b)}
+function closeModal(){document.getElementById('modalBackdrop')?.remove()}
+
+function render(){let app=document.getElementById('app');let html='';switch(route){case'landing':html=landing();break;case'applicant-dashboard':html=applicantDashboard();break;case'profile':html=profile();break;case'explore':html=explore();break;case'applications':html=applications();break;case'application-detail':html=applicationDetail();break;case'application-review':html=applicationReview();break;case'club-dashboard':html=clubDashboard();break;case'builder':html=builder();break;case'applicants':html=applicants();break;case'review':html=review();break;case'club-settings':html=clubSettings();break;default:html=landing()}app.innerHTML=html}
+render();
+</script>
+</body>
+</html>
